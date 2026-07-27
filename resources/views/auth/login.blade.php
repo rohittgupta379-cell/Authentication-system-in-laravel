@@ -16,9 +16,6 @@
 
     <!-- Custom Stylesheet -->
     <style>
-        /* =====================================================
-   DESIGN TOKENS — change these to re-theme the whole page
-===================================================== */
         :root {
             --color-primary: #4F46E5;
             --color-secondary: #7C3AED;
@@ -36,9 +33,7 @@
             --transition-fast: 0.3s ease;
         }
 
-        /* =====================================================
-   BASE / RESET
-===================================================== */
+
         * {
             box-sizing: border-box;
         }
@@ -60,9 +55,7 @@
             height: 100vh;
         }
 
-        /* =====================================================
-   LEFT SIDE — BRANDING PANEL
-===================================================== */
+
         .brand-panel {
             position: relative;
             height: 100vh;
@@ -196,9 +189,6 @@
             color: #A7F3D0;
         }
 
-        /* =====================================================
-   RIGHT SIDE — FORM PANEL
-===================================================== */
         .form-panel {
             height: 100vh;
             overflow-y: auto;
@@ -230,9 +220,7 @@
             color: var(--color-text);
         }
 
-        /* =====================================================
-   LOGIN CARD
-===================================================== */
+       
         .login-card {
             width: 100%;
             max-width: 450px;
@@ -262,9 +250,6 @@
             margin-bottom: 28px;
         }
 
-        /* =====================================================
-   FORM INPUTS (floating labels + icon)
-===================================================== */
         .input-icon-group {
             position: relative;
         }
@@ -333,9 +318,7 @@
             color: var(--color-primary);
         }
 
-        /* =====================================================
-   BUTTONS
-===================================================== */
+        
         .btn-login {
             background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
             color: #fff;
@@ -434,9 +417,6 @@
             margin-bottom: 0;
         }
 
-        /* =====================================================
-   ANIMATIONS
-===================================================== */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -449,10 +429,7 @@
             }
         }
 
-        /* =====================================================
-   RESPONSIVE ADJUSTMENTS
-===================================================== */
-
+       
         /* Tablet */
         @media (max-width: 991.98px) {
             .form-panel-inner {
@@ -492,9 +469,7 @@
         <div class="container-fluid p-0 h-100">
             <div class="row g-0 auth-row">
 
-                <!-- ============================================
-             LEFT SIDE — Branding Panel
-        ============================================= -->
+               
                 <div class="col-lg-6 d-none d-lg-flex brand-panel">
 
                     <!-- Decorative floating circles -->
@@ -615,7 +590,7 @@
                                         </label>
                                     </div>
 
-                                    <a href="#" class="link-brand small">
+                                    <a href="{{ url('forget-password') }}" class="link-brand small">
                                         Forgot password?
                                     </a>
                                 </div>
