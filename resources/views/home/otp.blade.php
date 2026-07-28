@@ -344,7 +344,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('otp.verify') }}">
+            <form id="verify-otp" method="POST" action="{{ route('verifyRegisterOtp') }}">
                 @csrf
 
                 <input type="hidden" name="email" value="{{ session('email') }}">
@@ -383,6 +383,27 @@
     </div>
 
 </div>
+ <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/notiflix@3/dist/notiflix-aio-3.2.7.min.js"></script>
+<script>
+      // loading
+      Notiflix.Notify.success('Send Otp successfully');
+        $(document).ready(function() {
+
+            $('#verify-otp').on('submit', function() {
+
+                
+                Notiflix.Loading.standard('Please wait...');
+
+                $(this).find('button[type="submit"]')
+                    .prop('disabled', true)
+                    .html('Please Wait...');
+
+            });
+
+        });
+</script>
 </body>
+
 </html>

@@ -169,6 +169,8 @@
                         </div>
                     @endif
 
+
+                    {{-- send otp  page --}}
                     <form id="sendotp">
                         @csrf
                         <div class="mb-4">
@@ -181,6 +183,8 @@
                         </button>
                     </form>
 
+
+                    {{-- enter otp page  --}}
                     <form id="verifyotp" class="hidden">
                         @csrf
                         <div class="mb-4">
@@ -193,6 +197,7 @@
                         </button>
                     </form>
 
+                    {{-- password reset page  --}}
                     <form id="resetpassword" action="/password-reset" method="post" class="hidden">
                         @csrf
 
@@ -236,10 +241,11 @@
     <script src="https://cdn.jsdelivr.net/npm/notiflix@3.2.8/dist/notiflix-aio-3.2.8.min.js"></script>
 
     <script>
+        // send otp
         $(document).ready(function() {
             $('#sendotp').submit(function(e) {
                 e.preventDefault();
-                Notiflix.Loading.standard();
+                Notiflix.Loading.standard('Send email...');
                 $.ajax({
                     url: "{{ route('forget.password.post') }}",
                     type: "POST",
@@ -251,17 +257,25 @@
                         var email = $('#global-email').val();
                         $('#otp-email').val(email);
                         Notiflix.Loading.remove();
+                        Notiflix.Notify.success('Send Otp successfully');
                     },
                     error: function(xhr) {
                         Notiflix.Loading.remove();
+                        if (xhr.responseJSON.message) {
+                            Notiflix.Notify.failure(xhr.responseJSON.message);
+                            console.log(xhr.responseJSON.message);
+                        }
                     }
                 });
 
             });
 
+
+
+            // verify otp
             $('#verifyotp').submit(function(e) {
                 e.preventDefault();
-                Notiflix.Loading.standard();
+                Notiflix.Loading.standard('Verify OTP...');
                 $.ajax({
                     url: "/verify-otp",
                     type: "POST",
@@ -274,9 +288,15 @@
                         $('#reset-email').val(email);
                         $('#form-title').text('Set New Password');
                         Notiflix.Loading.remove();
+                        Notiflix.Notify.success('OTP Verify successfully');
                     },
                     error: function(xhr) {
-                        alert(xhr.responseJSON.message);
+                        console.log(xhr.responseJSON);
+
+                        if (xhr.responseJSON.message) {
+                            console.log(xhr.responseJSON.message);
+                        }
+
                         Notiflix.Loading.remove();
                     }
                 });
@@ -284,6 +304,14 @@
             });
 
         });
+
+
+        $('#resetpassword').submit(function() {
+            // e.preventDefault();
+            Notiflix.Loading.standard(' Password Reset...');
+
+
+        })
     </script>
 </body>
 

@@ -16,9 +16,7 @@
 
     <!-- Custom Stylesheet -->
     <style>
-        /* =====================================================
-   DESIGN TOKENS — change these to re-theme the whole page
-===================================================== */
+    
         :root {
             --color-primary: #4F46E5;
             --color-secondary: #7C3AED;
@@ -36,9 +34,7 @@
             --transition-fast: 0.3s ease;
         }
 
-        /* =====================================================
-   BASE / RESET
-===================================================== */
+  
         * {
             box-sizing: border-box;
         }
@@ -59,9 +55,7 @@
             min-height: 100vh;
         }
 
-        /* =====================================================
-   LEFT SIDE — BRANDING PANEL
-===================================================== */
+      
         .brand-panel {
             position: relative;
             min-height: 100vh;
@@ -195,9 +189,7 @@
             color: #A7F3D0;
         }
 
-        /* =====================================================
-   RIGHT SIDE — FORM PANEL
-===================================================== */
+        
         .form-panel {
             min-height: 100vh;
             background-color: var(--color-bg);
@@ -228,9 +220,6 @@
             color: var(--color-text);
         }
 
-        /* =====================================================
-   SIGNUP CARD
-===================================================== */
         .signup-card {
             width: 100%;
             max-width: 480px;
@@ -260,9 +249,7 @@
             margin-bottom: 26px;
         }
 
-        /* =====================================================
-   FORM INPUTS (floating labels + icon)
-===================================================== */
+       
         .input-icon-group {
             position: relative;
         }
@@ -351,9 +338,7 @@
             color: var(--color-primary);
         }
 
-        /* =====================================================
-   BUTTONS
-===================================================== */
+        
         .btn-register {
             background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
             color: #fff;
@@ -452,9 +437,6 @@
             margin-bottom: 0;
         }
 
-        /* =====================================================
-   ANIMATIONS
-===================================================== */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -467,9 +449,7 @@
             }
         }
 
-        /* =====================================================
-   RESPONSIVE ADJUSTMENTS
-===================================================== */
+      
 
         /* Tablet */
         @media (max-width: 991.98px) {
@@ -573,7 +553,7 @@
                                 </div>
                             @endif
 
-                            <form action="{{ route('register.store') }}" method="POST">
+                            <form id="signupForm" action="{{ route('register.store') }}" method="POST">
                                 @csrf
 
                                 <!-- Full Name -->
@@ -682,6 +662,26 @@
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/notiflix@3/dist/notiflix-aio-3.2.7.min.js"></script>
+    <script>
+        // loading
+        $(document).ready(function() {
+
+            $('#signupForm').on('submit', function() {
+
+                
+                Notiflix.Loading.standard('Please wait...');
+
+                $(this).find('button[type="submit"]')
+                    .prop('disabled', true)
+                    .html('Please Wait...');
+
+            });
+
+        });
+    </script>
 
 </body>
 

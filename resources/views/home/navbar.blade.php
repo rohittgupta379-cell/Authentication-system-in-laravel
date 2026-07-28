@@ -327,22 +327,22 @@
         }
 
         .btn-login {
-    background: linear-gradient(135deg, #6a5af9, #8e44ec);
-    color: #fff;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 10px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 8px 20px rgba(106, 90, 249, 0.3);
-}
+            background: linear-gradient(135deg, #6a5af9, #8e44ec);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(106, 90, 249, 0.3);
+        }
 
-.btn-login:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 25px rgba(106, 90, 249, 0.4);
-    background: linear-gradient(135deg, #5a4cf0, #7a36e6);
-    color: #fff;
-}
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(106, 90, 249, 0.4);
+            background: linear-gradient(135deg, #5a4cf0, #7a36e6);
+            color: #fff;
+        }
     </style>
 </head>
 
@@ -391,17 +391,17 @@
                     </svg>
                 </button>
                 @guest
-    <a href="{{ url('/login') }}" class="btn btn-login">Login</a>
-    <a href="{{ url('/signup') }}" class="btn btn-signup">Sign Up</a>
-@endguest
-@auth
-<form action="{{ route('logout') }}" method="POST" class="d-inline">
-    @csrf
-    <button type="submit" class="btn btn-login">
-        <i class="bi bi-power me-1"></i> Logout
-    </button>
-</form>
-@endauth
+                    <a href="{{ url('/login') }}" class="btn btn-login">Login</a>
+                    <a href="{{ url('/signup') }}" class="btn btn-signup">Sign Up</a>
+                @endguest
+                @auth
+                    <form id="logoutForm">
+                        @csrf
+                        <button type="submit" class="btn btn-login">
+                            <i class="bi bi-power me-1"></i> Logout
+                        </button>
+                    </form>
+                @endauth
 
                 <!-- Hamburger -->
                 <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -435,10 +435,13 @@
             </div>
         </div>
     </nav>
-    
+
 
     <!-- Demo content to show sticky + scroll behavior -->
 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/notiflix@3/dist/notiflix-aio-3.2.7.min.js"></script>
 
     <script>
         // ===== Theme toggle =====
@@ -473,6 +476,45 @@
             }
         });
 
+
+
+
+        $(document).ready(function() {
+
+            $('#logoutForm').on('submit', function(e) {
+
+                e.preventDefault();
+
+                $.ajax({
+                    url: '/logout',
+                    type: 'GET',
+                    beforeSend: function() {
+                        Notiflix.Loading.standard('Logging out...');
+                    },
+                    success: function(response) {
+
+                        Notiflix.Loading.remove();
+
+                        Notiflix.Notify.success(response.message);
+
+                        setTimeout(function() {
+                            window.location.href = response.redirect;
+                        }, 1000);
+
+                    },
+
+                    error: function(xhr) {
+
+                        Notiflix.Loading.remove();
+
+                        Notiflix.Notify.failure(xhr.responseJSON.message);
+
+                    }
+                });
+
+            });
+
+        });
         // ===== Sticky shadow on scroll =====
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {

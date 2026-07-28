@@ -13,6 +13,8 @@
     <!-- Google Font: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notiflix@3.2.8/src/notiflix.min.css">
+
 
     <!-- Custom Stylesheet -->
     <style>
@@ -220,7 +222,7 @@
             color: var(--color-text);
         }
 
-       
+
         .login-card {
             width: 100%;
             max-width: 450px;
@@ -318,7 +320,7 @@
             color: var(--color-primary);
         }
 
-        
+
         .btn-login {
             background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
             color: #fff;
@@ -429,7 +431,7 @@
             }
         }
 
-       
+
         /* Tablet */
         @media (max-width: 991.98px) {
             .form-panel-inner {
@@ -469,7 +471,7 @@
         <div class="container-fluid p-0 h-100">
             <div class="row g-0 auth-row">
 
-               
+
                 <div class="col-lg-6 d-none d-lg-flex brand-panel">
 
                     <!-- Decorative floating circles -->
@@ -545,7 +547,7 @@
                                 </div>
                             @endif
 
-                            <form action="{{ route('login.store') }}" method="POST">
+                            <form id="loginForm">
                                 @csrf
 
                                 <!-- Email -->
@@ -628,13 +630,72 @@
     <!-- Bootstrap 5 JS Bundle (needed for form/utility behavior) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/notiflix@3/dist/notiflix-aio-3.2.7.min.js"></script>
+
     <script>
-        // =====================================================
-        // Password Show/Hide Toggle
-        // =====================================================
-        // Beginner note: hum password input ka "type" attribute
-        // "password" se "text" mein switch karte hain, aur icon
-        // (eye / eye-slash) bhi saath mein change karte hain.
+        // loading
+
+        $(document).ready(function() {
+
+            $('#loginForm').on('submit', function(e) {
+
+                e.preventDefault();
+
+                Notiflix.Loading.standard('Logging in...');
+
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: $(this).serialize(),
+
+                    success: function(response) {
+
+                        Notiflix.Loading.remove();
+
+                        if (response.status) {
+                            Notiflix.Notify.success(response.message);
+
+                            setTimeout(function() {
+                                window.location.href = response.redirect;
+                            }, 1000);
+
+                        } else {
+                            Notiflix.Notify.failure(response.message);
+                        }
+                    },
+
+                    error: function(xhr) {
+
+                        Notiflix.Loading.remove();
+
+                        if (xhr.responseJSON) {
+
+                            if (xhr.responseJSON.message) {
+                                Notiflix.Notify.failure(xhr.responseJSON.message);
+                            }
+
+                            if (xhr.responseJSON.errors) {
+                                $.each(xhr.responseJSON.errors, function(key, value) {
+                                    Notiflix.Notify.failure(value[0]);
+                                });
+                            }
+
+                        } else {
+                            Notiflix.Notify.failure('Something went wrong.');
+                        }
+                    }
+
+                });
+
+            });
+
+        });
+
+
+
+
 
         document.addEventListener('DOMContentLoaded', function() {
             const toggleBtn = document.getElementById('togglePassword');
@@ -650,7 +711,8 @@
                     toggleBtn.classList.toggle('bi-eye-slash');
 
                     // Update accessibility label for screen readers
-                    toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+                    toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' :
+                        'Show password');
                 });
 
                 // Allow toggling with keyboard (Enter key) for accessibility

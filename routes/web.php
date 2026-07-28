@@ -5,7 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\GoogleController;
 
 
-
+// show 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Login
@@ -17,7 +17,7 @@ Route::get('/signup', [HomeController::class, 'signup'])->name('signup');
 Route::post('/register', [HomeController::class, 'register'])->name('register.store');
 
 // Logout
-Route::post('/logout', [HomeController::class, 'logout'])->name('logout');
+Route::get('/logout', [HomeController::class, 'logout'])->name('logout');
 
 // Admin Dashboard
 Route::get('/admin/dashboard', function () {
@@ -25,12 +25,10 @@ Route::get('/admin/dashboard', function () {
 })->name('admin.dashboard');
 
 
-Route::get('/otp-form', function () {
-    return view('otp');
-})->name('otp.form');
+Route::get('/otp-form', function () {return view('otp');})->name('otp.form');
 
-Route::post('/otp-verify', [HomeController::class, 'verifyRegisterOtp'])->name('verifyRegisterOtp');
-
+Route::post('/otp-verify', [HomeController::class, 'verifyRegisterOtp'])
+    ->name('verifyRegisterOtp');
 
 
 
